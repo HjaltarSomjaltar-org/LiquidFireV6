@@ -36,7 +36,7 @@ struct LiquidFireNavigation: View {
             .frame(maxWidth: .infinity,
                    maxHeight: .infinity)
 
-            LiquidFireCard(cornerRadius: 18) {
+            LiquidFireCard(cornerRadius: 12) {
                 HStack(spacing: 0) {
                     ForEach(0..<5, id: \.self) { index in
                         Button {
@@ -45,7 +45,7 @@ struct LiquidFireNavigation: View {
                             VStack(spacing: 5) {
                                 Image(systemName: icons[index])
                                     .font(.system(
-                                        size: index == 2 ? 30 : 21
+                                        size: index == 2 ? 26 : 19
                                     ))
 
                                 Text(titles[index])

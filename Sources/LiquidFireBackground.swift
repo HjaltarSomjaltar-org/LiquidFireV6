@@ -1,27 +1,37 @@
 import SwiftUI
 
 struct LiquidFireBackground: View {
-    @Environment(\.accessibilityReduceMotion)
-    private var reduceMotion
-
     var body: some View {
-        TimelineView(.animation(paused: reduceMotion)) { frame in
-            let t = reduceMotion ? 0 :
-                frame.date.timeIntervalSinceReferenceDate
+        ZStack {
+            Color.black
 
-            Canvas { context, size in
-                for layer in 0..<6 {
-                    var path = Path()
+            RadialGradient(
+                colors: [
+                    Color(red: 0.18, green: 0.015, blue: 0),
+                    Color.black
+                ],
+                center: .topLeading,
+                startRadius: 0,
+                endRadius: 280
+            )
+            .opacity(0.45)
 
-                    for x in stride(
-                        from: 0.0,
-                        through: Double(size.width),
-                        by: 2.0
-                    ) {
-                        let y = Double(size.height) *
-                            (0.15 + Double(layer) * 0.14)
-                            + sin(x * 0.015 + t * 0.5
-                            + Double(layer)) * 35
+            RadialGradient(
+                colors: [
+                    Color(red: 0.12, green: 0.008, blue: 0),
+                    Color.clear
+                ],
+                center: .bottomTrailing,
+                startRadius: 0,
+                endRadius: 240
+            )
+            .opacity(0.40)
+        }
+        .ignoresSafeArea()
+        .allowsHitTesting(false)
+    }
+}
+ayer)) * 35
                             + sin(x * 0.035 - t * 0.3) * 12
 
                         let p = CGPoint(x: x, y: y)

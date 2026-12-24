@@ -6,7 +6,7 @@ struct LiquidFirePreview: View {
             LiquidFireBackground()
 
             ScrollView {
-                VStack(spacing: 16) {
+                VStack(spacing: 10) {
                     Text("LIQUID FIRE V6")
                         .font(.system(size: 28, weight: .bold))
                         .foregroundStyle(.orange)
@@ -47,7 +47,7 @@ struct LiquidFirePreview: View {
                     }
 
                 }
-                .padding(18)
+                .padding(12)
             }
         }
         .preferredColorScheme(.dark)

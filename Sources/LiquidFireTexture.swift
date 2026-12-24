@@ -5,28 +5,37 @@ struct LiquidFireTexture: View {
     private var reduceMotion
 
     var body: some View {
-        TimelineView(.animation(paused: reduceMotion)) { frame in
+        TimelineView(
+            .animation(
+                minimumInterval: 1.0 / 24.0,
+                paused: reduceMotion
+            )
+        ) { frame in
             let t = reduceMotion ? 0 :
                 frame.date.timeIntervalSinceReferenceDate
+                    .truncatingRemainder(dividingBy: 120)
 
             Canvas { context, size in
-                for layer in 0..<5 {
+                let w = Double(size.width)
+                let h = Double(size.height)
+
+                for layer in 0..<7 {
                     var path = Path()
+                    let phase = Double(layer) * 0.83
 
                     for x in stride(
                         from: 0.0,
-                        through: Double(size.width),
-                        by: 1.5
+                        through: w,
+                        by: 2.0
                     ) {
                         let wave =
-                            sin(x * 0.035 + t * 1.2
-                                + Double(layer)) * 4
-                            + sin(x * 0.08 - t * 0.7) * 2
-                            + sin(x * 0.14 + t * 0.4) * 1.5
+                            sin(x * 0.026 + t * 0.65 + phase)
+                            + 0.45 * sin(x * 0.073 - t * 0.4)
+                            + 0.22 * sin(x * 0.17 + phase)
 
-                        let y = Double(size.height) / 2
-                            + wave
-                            + Double(layer) * 1.4
+                        let y = h * 0.5
+                            + wave * h * 0.13
+                            + Double(layer - 3) * h * 0.045
 
                         let point = CGPoint(x: x, y: y)
 
@@ -38,25 +47,30 @@ struct LiquidFireTexture: View {
                     }
 
                     let colors: [Color] = [
-                        .red,
-                        .orange,
-                        .orange,
-                        .yellow,
-                        .white
+                        Color(red: 0.18, green: 0.005, blue: 0),
+                        Color(red: 0.38, green: 0.015, blue: 0),
+                        Color(red: 0.65, green: 0.035, blue: 0),
+                        Color(red: 0.90, green: 0.08, blue: 0),
+                        Color(red: 1.0, green: 0.24, blue: 0.01),
+                        Color(red: 1.0, green: 0.48, blue: 0.03),
+                        Color(red: 1.0, green: 0.72, blue: 0.15)
                     ]
 
-                    context.drawLayer { glow in
-                        glow.addFilter(.blur(
-                            radius: CGFloat(5 - layer)
-                        ))
+                    let thickness = max(
+                        1.0,
+                        h * (0.32 - Double(layer) * 0.045)
+                    )
 
-                        glow.stroke(
+                    context.drawLayer { liquid in
+                        liquid.addFilter(
+                            .blur(radius: CGFloat(6 - layer) * 0.65)
+                        )
+
+                        liquid.stroke(
                             path,
-                            with: .color(
-                                colors[layer].opacity(0.75)
-                            ),
+                            with: .color(colors[layer]),
                             style: StrokeStyle(
-                                lineWidth: CGFloat(10 - layer * 2),
+                                lineWidth: CGFloat(thickness),
                                 lineCap: .round,
                                 lineJoin: .round
                             )
@@ -66,5 +80,6 @@ struct LiquidFireTexture: View {
             }
         }
         .allowsHitTesting(false)
+        .clipped()
     }
 }
