@@ -4,7 +4,7 @@ import SwiftUI
 struct LiquidFireApp: App {
     var body: some Scene {
         WindowGroup {
-            LiquidFirePreview()
+            LiquidFireNavigation()
         }
     }
 }

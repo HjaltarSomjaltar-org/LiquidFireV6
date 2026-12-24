@@ -46,19 +46,6 @@ struct LiquidFirePreview: View {
                         }
                     }
 
-                    LiquidFireCard {
-                        HStack {
-                            ForEach(
-                                ["house", "chart.bar", "plus.circle",
-                                 "list.bullet", "gearshape"],
-                                id: \.self
-                            ) { icon in
-                                Image(systemName: icon)
-                                    .frame(maxWidth: .infinity)
-                            }
-                        }
-                        .font(.system(size: 23))
-                    }
                 }
                 .padding(18)
             }

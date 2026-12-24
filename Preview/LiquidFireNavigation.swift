@@ -1,0 +1,70 @@
+import SwiftUI
+
+struct LiquidFireNavigation: View {
+    @State private var selectedTab = 0
+
+    private let icons = [
+        "house.fill",
+        "clock",
+        "plus.circle.fill",
+        "slider.horizontal.3",
+        "gearshape.fill"
+    ]
+
+    private let titles = [
+        "Home", "History", "Add",
+        "Adjust", "Settings"
+    ]
+
+    var body: some View {
+        VStack(spacing: 0) {
+            Group {
+                switch selectedTab {
+                case 0:
+                    LiquidFirePreview()
+                case 4:
+                    LiquidFireSettings()
+                default:
+                    ZStack {
+                        LiquidFireBackground()
+                        Text(titles[selectedTab])
+                            .font(.largeTitle.bold())
+                            .foregroundStyle(.white)
+                    }
+                }
+            }
+            .frame(maxWidth: .infinity,
+                   maxHeight: .infinity)
+
+            LiquidFireCard(cornerRadius: 18) {
+                HStack(spacing: 0) {
+                    ForEach(0..<5, id: \.self) { index in
+                        Button {
+                            selectedTab = index
+                        } label: {
+                            VStack(spacing: 5) {
+                                Image(systemName: icons[index])
+                                    .font(.system(
+                                        size: index == 2 ? 30 : 21
+                                    ))
+
+                                Text(titles[index])
+                                    .font(.system(size: 10))
+                            }
+                            .foregroundStyle(
+                                selectedTab == index
+                                ? Color.orange : Color.white
+                            )
+                            .frame(maxWidth: .infinity)
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+            }
+            .padding(.horizontal, 12)
+            .padding(.bottom, 5)
+        }
+        .background(Color.black)
+        .preferredColorScheme(.dark)
+    }
+}
