@@ -3,6 +3,10 @@ import SwiftUI
 struct LiquidFireCard<Content: View>: View {
     @Environment(\.accessibilityReduceMotion)
     private var reduceMotion
+    @AppStorage("fireAnimations") private var animationEnabled = true
+    @AppStorage("fireReflections") private var reflectionsEnabled = true
+    @AppStorage("fireIntensity") private var intensity = 0.65
+    @AppStorage("fireSpeed") private var speed = 0.40
 
     let cornerRadius: CGFloat
     let content: Content
@@ -33,13 +37,13 @@ struct LiquidFireCard<Content: View>: View {
                 TimelineView(
                     .animation(
                         minimumInterval: 1.0 / 24.0,
-                        paused: reduceMotion
+                        paused: reduceMotion || !animationEnabled || speed == 0
                     )
                 ) { timeline in
                     Canvas { context, size in
-                        let t = reduceMotion ? 0 :
+                        let t = (reduceMotion || !animationEnabled || speed == 0) ? 0 :
                             timeline.date.timeIntervalSinceReferenceDate
-                                .truncatingRemainder(dividingBy: 120)
+                                .truncatingRemainder(dividingBy: 120) * (speed * 2.5)
 
                         let rect = CGRect(
                             origin: .zero,
@@ -54,7 +58,7 @@ struct LiquidFireCard<Content: View>: View {
                         context.stroke(
                             path,
                             with: .color(
-                                Color(red: 0.38, green: 0.025, blue: 0)
+                                Color(red: 0.38, green: 0.025, blue: 0).opacity(intensity)
                             ),
                             lineWidth: 4
                         )
@@ -88,21 +92,21 @@ struct LiquidFireCard<Content: View>: View {
 
                             context.stroke(
                                 segment,
-                                with: .color(colors[index]),
+                                with: .color(colors[index].opacity(intensity)),
                                 style: StrokeStyle(
                                     lineWidth: width,
                                     lineCap: .round
                                 )
                             )
 
-                            if heat > 0.78 {
+                            if reflectionsEnabled && heat > 0.78 {
                                 var glow = context
                                 glow.addFilter(.blur(radius: 3))
 
                                 glow.stroke(
                                     segment,
                                     with: .color(
-                                        colors[index].opacity(0.35)
+                                        colors[index].opacity(0.35 * intensity)
                                     ),
                                     lineWidth: width + 2
                                 )

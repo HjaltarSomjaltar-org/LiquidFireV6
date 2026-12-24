@@ -1,9 +1,10 @@
 import SwiftUI
 
 struct LiquidFireSettings: View {
-    @State private var animationEnabled = true
-    @State private var reflectionsEnabled = true
-    @State private var intensity = 0.65
+    @AppStorage("fireAnimations") private var animationEnabled = true
+    @AppStorage("fireReflections") private var reflectionsEnabled = true
+    @AppStorage("fireIntensity") private var intensity = 0.65
+    @AppStorage("fireSpeed") private var speed = 0.40
 
     var body: some View {
         NavigationStack {
@@ -51,6 +52,34 @@ struct LiquidFireSettings: View {
                                 Slider(value: $intensity)
                                     .tint(.orange)
                             }
+                        }
+
+                        LiquidFireCard(cornerRadius: 12) {
+                            VStack(alignment: .leading, spacing: 10) {
+                                HStack {
+                                    Text("Animation speed")
+                                    Spacer()
+                                    Text("\(Int(speed * 100))%")
+                                        .foregroundStyle(.orange)
+                                }
+                                Slider(value: $speed)
+                                    .tint(.orange)
+                                    .disabled(!animationEnabled)
+                            }
+                        }
+
+                        LiquidFireCard(cornerRadius: 12) {
+                            Button {
+                                intensity = 0.65
+                                speed = 0.40
+                                animationEnabled = true
+                                reflectionsEnabled = true
+                            } label: {
+                                Label("Reset to defaults", systemImage: "arrow.counterclockwise")
+                                    .foregroundStyle(.orange)
+                                    .frame(maxWidth: .infinity)
+                            }
+                            .buttonStyle(.plain)
                         }
 
                         sectionTitle("INFORMATION")

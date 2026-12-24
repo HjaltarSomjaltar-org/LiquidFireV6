@@ -1,6 +1,8 @@
 import SwiftUI
 
 struct LiquidFireBackground: View {
+    @AppStorage("fireReflections") private var reflectionsEnabled = true
+    @AppStorage("fireIntensity") private var intensity = 0.65
     var body: some View {
         ZStack {
             Color.black
@@ -14,7 +16,7 @@ struct LiquidFireBackground: View {
                 startRadius: 0,
                 endRadius: 280
             )
-            .opacity(0.45)
+            .opacity(reflectionsEnabled ? 0.45 * intensity : 0)
 
             RadialGradient(
                 colors: [
@@ -25,7 +27,7 @@ struct LiquidFireBackground: View {
                 startRadius: 0,
                 endRadius: 240
             )
-            .opacity(0.40)
+            .opacity(reflectionsEnabled ? 0.40 * intensity : 0)
         }
         .ignoresSafeArea()
         .allowsHitTesting(false)

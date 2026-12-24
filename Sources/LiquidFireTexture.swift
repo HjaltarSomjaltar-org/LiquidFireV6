@@ -3,17 +3,21 @@ import SwiftUI
 struct LiquidFireTexture: View {
     @Environment(\.accessibilityReduceMotion)
     private var reduceMotion
+    @AppStorage("fireAnimations") private var animationEnabled = true
+    @AppStorage("fireReflections") private var reflectionsEnabled = true
+    @AppStorage("fireIntensity") private var intensity = 0.65
+    @AppStorage("fireSpeed") private var speed = 0.40
 
     var body: some View {
         TimelineView(
             .animation(
                 minimumInterval: 1.0 / 24.0,
-                paused: reduceMotion
+                paused: reduceMotion || !animationEnabled || speed == 0
             )
         ) { frame in
-            let t = reduceMotion ? 0 :
+            let t = (reduceMotion || !animationEnabled || speed == 0) ? 0 :
                 frame.date.timeIntervalSinceReferenceDate
-                    .truncatingRemainder(dividingBy: 120)
+                    .truncatingRemainder(dividingBy: 120) * (speed * 2.5)
 
             Canvas { context, size in
                 let w = Double(size.width)
@@ -63,12 +67,12 @@ struct LiquidFireTexture: View {
 
                     context.drawLayer { liquid in
                         liquid.addFilter(
-                            .blur(radius: CGFloat(6 - layer) * 0.65)
+                            .blur(radius: CGFloat(6 - layer) * (reflectionsEnabled ? 0.65 : 0.0))
                         )
 
                         liquid.stroke(
                             path,
-                            with: .color(colors[layer]),
+                            with: .color(colors[layer].opacity(intensity)),
                             style: StrokeStyle(
                                 lineWidth: CGFloat(thickness),
                                 lineCap: .round,
