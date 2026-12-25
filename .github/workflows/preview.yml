@@ -61,5 +61,5 @@ jobs:
       - name: Upload screenshots
         uses: actions/upload-artifact@v4
         with:
-          name: LiquidFireV7-Screenshots
+          name: LiquidFireV8-Screenshots
           path: screenshots/

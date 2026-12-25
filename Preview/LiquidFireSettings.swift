@@ -5,6 +5,7 @@ struct LiquidFireSettings: View {
     @AppStorage("fireReflections") private var reflectionsEnabled = true
     @AppStorage("fireIntensity") private var intensity = 0.65
     @AppStorage("fireSpeed") private var speed = 0.40
+    @AppStorage("ambientFireIntensity") private var ambientIntensity = 0.85
 
     var body: some View {
         NavigationStack {
@@ -12,7 +13,7 @@ struct LiquidFireSettings: View {
                 LiquidFireBackground()
 
                 ScrollView {
-                    VStack(spacing: 12) {
+                    VStack(spacing: 8) {
                         Text("Settings")
                             .font(.system(size: 30, weight: .bold))
                             .frame(maxWidth: .infinity,
@@ -54,6 +55,19 @@ struct LiquidFireSettings: View {
                             }
                         }
 
+                        LiquidFireCard(cornerRadius: 8) {
+                            VStack(alignment: .leading, spacing: 10) {
+                                HStack {
+                                    Text("Ambient Fire Intensity")
+                                    Spacer()
+                                    Text("\(Int(ambientIntensity * 100))%")
+                                        .foregroundStyle(.orange)
+                                }
+                                Slider(value: $ambientIntensity)
+                                    .tint(.orange)
+                            }
+                        }
+
                         LiquidFireCard(cornerRadius: 12) {
                             VStack(alignment: .leading, spacing: 10) {
                                 HStack {
@@ -71,6 +85,7 @@ struct LiquidFireSettings: View {
                         LiquidFireCard(cornerRadius: 12) {
                             Button {
                                 intensity = 0.65
+                                ambientIntensity = 0.85
                                 speed = 0.40
                                 animationEnabled = true
                                 reflectionsEnabled = true
@@ -87,7 +102,7 @@ struct LiquidFireSettings: View {
                         settingsRow("About", "info.circle")
                         settingsRow("Preview", "eye")
                     }
-                    .padding(16)
+                    .padding(8)
                 }
             }
             .foregroundStyle(.white)
@@ -101,7 +116,7 @@ struct LiquidFireSettings: View {
             .font(.system(size: 12, weight: .semibold))
             .foregroundStyle(.orange)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.top, 12)
+            .padding(.top, 8)
     }
 
     private func settingsRow(
