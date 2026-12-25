@@ -6,7 +6,7 @@ struct LiquidFirePreview: View {
 
             ScrollView {
                 VStack(spacing: 6) {
-                    Text("LIQUID FIRE V10")
+                    Text("LIQUID FIRE V11")
                         .font(.system(size: 30, weight: .bold))
                         .foregroundStyle(.orange)
 

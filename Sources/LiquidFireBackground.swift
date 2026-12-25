@@ -16,7 +16,6 @@ struct LiquidFireBackground: View {
     @AppStorage("ambientFireIntensity")
     private var ambientIntensity = 0.85
 
-    @State private var startDate = Date()
 
     var body: some View {
         GeometryReader { geometry in
@@ -27,7 +26,7 @@ struct LiquidFireBackground: View {
                         !animationEnabled || speed == 0
                 )
             ) { frame in
-                let elapsed = frame.date.timeIntervalSince(startDate)
+                let elapsed = LiquidFireClock.elapsed(at: frame.date)
                 let time = (reduceMotion ||
                     !animationEnabled || speed == 0)
                     ? 0.0 : elapsed * speed * 2.5
@@ -39,7 +38,8 @@ struct LiquidFireBackground: View {
                             .float2(geometry.size),
                             .float(Float(time)),
                             .float(Float(ambientIntensity)),
-                            .float(reflectionsEnabled ? 1.0 : 0.0)
+                            .float(reflectionsEnabled ? 1.0 : 0.0),
+                            .float2(Float(geometry.frame(in: .global).minX), Float(geometry.frame(in: .global).minY))
                         )
                     )
             }

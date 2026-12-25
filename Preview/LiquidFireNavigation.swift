@@ -17,6 +17,9 @@ struct LiquidFireNavigation: View {
     ]
 
     var body: some View {
+        ZStack {
+            LiquidFireBackground()
+                .ignoresSafeArea()
         VStack(spacing: 6) {
             Group {
                 switch selectedTab {
@@ -63,7 +66,7 @@ struct LiquidFireNavigation: View {
             .padding(.horizontal, 6)
             .padding(.bottom, 2)
         }
-        .background { LiquidFireBackground() }
+        }
         .preferredColorScheme(.dark)
     }
 }

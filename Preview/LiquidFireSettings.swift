@@ -10,7 +10,6 @@ struct LiquidFireSettings: View {
     var body: some View {
         NavigationStack {
             ZStack {
-                LiquidFireBackground()
 
                 ScrollView {
                     VStack(spacing: 8) {

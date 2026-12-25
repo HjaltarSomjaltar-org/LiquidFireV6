@@ -46,13 +46,13 @@ half4 moltenLava(
     float2 size,
     float time,
     float intensity,
-    float reflections
+    float reflections,
+    float2 origin
 ) {
-    float2 uv = position / max(size, float2(1.0));
-    uv.x *= size.x / max(size.y, 1.0);
+    float2 uv = (position + origin) / 850.0;
 
-    float2 p = uv * 7.5;
-    float t = time * 0.18;
+    float2 p = uv * 5.2;
+    float t = time * 0.24;
 
     float2 q = float2(
         lavaFBM(p + float2(t, 0.0)),
@@ -60,29 +60,29 @@ half4 moltenLava(
     );
 
     float2 r = float2(
-        lavaFBM(p + 3.5 * q + float2(1.7, 9.2 + t)),
-        lavaFBM(p + 3.5 * q + float2(8.3 - t, 2.8))
+        lavaFBM(p + 4.2 * q + float2(1.7, 9.2 + t)),
+        lavaFBM(p + 4.2 * q + float2(8.3 - t, 2.8))
     );
 
-    float2 flow = p + 4.0 * r;
+    float2 flow = p + 5.2 * r;
 
     float field = lavaFBM(flow);
-    float detail = lavaFBM(flow * 3.8);
+    float detail = lavaFBM(flow * 2.8);
     float grain = lavaNoise(flow * 28.0);
 
     float cracks = abs(field - 0.48);
 
     float molten = 1.0 - smoothstep(
-        0.025, 0.105, cracks
+        0.018, 0.085, cracks
     );
 
     float core = 1.0 - smoothstep(
-        0.005, 0.035, cracks
+        0.003, 0.022, cracks
     );
 
     float heat = clamp(
-        molten * (0.65 + detail * 0.55)
-        + core * 0.25, 0.0, 1.0
+        molten * (0.52 + detail * 0.48)
+        + core * 0.18, 0.0, 1.0
     );
 
     float3 rock = float3(0.012, 0.009, 0.008);
@@ -92,7 +92,7 @@ half4 moltenLava(
     float3 cooling = float3(0.32, 0.008, 0.0);
     float3 redLava = float3(0.88, 0.035, 0.0);
     float3 orangeLava = float3(1.0, 0.32, 0.005);
-    float3 goldLava = float3(1.0, 0.82, 0.18);
+    float3 goldLava = float3(1.0, 0.62, 0.08);
 
     float3 lava = mix(
         cooling, redLava,
@@ -119,7 +119,7 @@ half4 moltenLava(
     result *= clamp(intensity, 0.0, 1.0);
 
     return half4(
-        half3(clamp(result, 0.0, 1.0)),
+        half3(clamp(result, 0.0, 1.0)) * color.a,
         color.a
     );
 }
