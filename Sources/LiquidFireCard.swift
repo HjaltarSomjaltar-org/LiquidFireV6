@@ -51,16 +51,17 @@ struct LiquidFireCard<Content: View>: View {
                             .float(Float(time)),
                             .float(Float(intensity)),
                             .float(reflectionsEnabled ? 1.0 : 0.0),
-                            .float2(Float(geometry.frame(in: .global).minX), Float(geometry.frame(in: .global).minY))
+                            .float2(Float(geometry.frame(in: .global).minX), Float(geometry.frame(in: .global).minY)),
+                            .float(0.85)
                         )
 
                         ZStack {
                             if reflectionsEnabled {
                                 shape
-                                    .stroke(Color.white, lineWidth: 9)
+                                    .stroke(Color.white, lineWidth: 11)
                                     .colorEffect(shader)
-                                    .blur(radius: 5)
-                                    .opacity(0.55)
+                                    .blur(radius: 6)
+                                    .opacity(0.42)
                             }
 
                             shape

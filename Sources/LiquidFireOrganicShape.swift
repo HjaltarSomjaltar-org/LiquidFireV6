@@ -7,7 +7,7 @@ struct LiquidFireOrganicShape: Shape {
         let w = rect.width
         let h = rect.height
         let r = min(radius, min(w, h) / 4)
-        let d = min(2.5, h * 0.035)
+        let d = min(4.5, h * 0.065)
 
         var p = Path()
 
@@ -15,7 +15,7 @@ struct LiquidFireOrganicShape: Shape {
 
         p.addQuadCurve(
             to: CGPoint(x: w - r, y: 0),
-            control: CGPoint(x: w * 0.48, y: -d)
+            control: CGPoint(x: w * 0.37, y: -d)
         )
 
         p.addQuadCurve(
@@ -25,7 +25,7 @@ struct LiquidFireOrganicShape: Shape {
 
         p.addQuadCurve(
             to: CGPoint(x: w - d, y: h - r),
-            control: CGPoint(x: w - d * 2, y: h * 0.55)
+            control: CGPoint(x: w - d * 2, y: h * 0.38)
         )
 
         p.addQuadCurve(
@@ -35,7 +35,7 @@ struct LiquidFireOrganicShape: Shape {
 
         p.addQuadCurve(
             to: CGPoint(x: r, y: h),
-            control: CGPoint(x: w * 0.43, y: h - d * 2)
+            control: CGPoint(x: w * 0.62, y: h - d * 2)
         )
 
         p.addQuadCurve(
@@ -45,7 +45,7 @@ struct LiquidFireOrganicShape: Shape {
 
         p.addQuadCurve(
             to: CGPoint(x: 0, y: r),
-            control: CGPoint(x: d * 2, y: h * 0.42)
+            control: CGPoint(x: d * 2, y: h * 0.61)
         )
 
         p.addQuadCurve(

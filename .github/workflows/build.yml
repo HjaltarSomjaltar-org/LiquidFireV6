@@ -1,11 +1,11 @@
-name: Build Liquid Fire V11
+name: Build Liquid Fire V12
 
 on:
   workflow_dispatch:
   push:
     branches:
       - main
-      - liquid-fire-v11
+      - liquid-fire-v12
 
 jobs:
   build:

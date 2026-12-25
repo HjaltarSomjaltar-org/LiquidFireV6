@@ -47,7 +47,8 @@ half4 moltenLava(
     float time,
     float intensity,
     float reflections,
-    float2 origin
+    float2 origin,
+    float edgeHeat
 ) {
     float2 uv = (position + origin) / 850.0;
 
@@ -110,6 +111,8 @@ half4 moltenLava(
     );
 
     float3 result = mix(rock, lava, molten);
+    float3 hotEdge = mix(float3(0.38, 0.012, 0.0), float3(1.0, 0.25, 0.008), detail);
+    result = mix(result, max(result, hotEdge), clamp(edgeHeat, 0.0, 1.0));
 
     float halo = exp(-cracks * 24.0);
     result += float3(0.22, 0.035, 0.0)

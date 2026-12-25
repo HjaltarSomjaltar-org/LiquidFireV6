@@ -11,10 +11,10 @@ struct LiquidFireSettings: View {
         NavigationStack {
             ZStack {
 
-                ScrollView {
-                    VStack(spacing: 8) {
+                ScrollView(showsIndicators: false) {
+                    VStack(spacing: 6) {
                         Text("Settings")
-                            .font(.system(size: 30, weight: .bold))
+                            .font(.system(size: 32, weight: .bold))
                             .frame(maxWidth: .infinity,
                                    alignment: .leading)
 
@@ -27,21 +27,21 @@ struct LiquidFireSettings: View {
 
                         sectionTitle("FEATURE SETTINGS")
 
-                        LiquidFireCard(cornerRadius: 12) {
+                        LiquidFireCard(cornerRadius: 8) {
                             Toggle("Animations",
                                    isOn: $animationEnabled)
                                 .tint(.orange)
                         }
 
-                        LiquidFireCard(cornerRadius: 12) {
+                        LiquidFireCard(cornerRadius: 8) {
                             Toggle("Reflections",
                                    isOn: $reflectionsEnabled)
                                 .tint(.orange)
                         }
 
-                        LiquidFireCard(cornerRadius: 12) {
+                        LiquidFireCard(cornerRadius: 8) {
                             VStack(alignment: .leading,
-                                   spacing: 10) {
+                                   spacing: 7) {
                                 HStack {
                                     Text("Fire intensity")
                                     Spacer()
@@ -55,7 +55,7 @@ struct LiquidFireSettings: View {
                         }
 
                         LiquidFireCard(cornerRadius: 8) {
-                            VStack(alignment: .leading, spacing: 10) {
+                            VStack(alignment: .leading, spacing: 7) {
                                 HStack {
                                     Text("Ambient Fire Intensity")
                                     Spacer()
@@ -67,8 +67,8 @@ struct LiquidFireSettings: View {
                             }
                         }
 
-                        LiquidFireCard(cornerRadius: 12) {
-                            VStack(alignment: .leading, spacing: 10) {
+                        LiquidFireCard(cornerRadius: 8) {
+                            VStack(alignment: .leading, spacing: 7) {
                                 HStack {
                                     Text("Animation speed")
                                     Spacer()
@@ -81,7 +81,7 @@ struct LiquidFireSettings: View {
                             }
                         }
 
-                        LiquidFireCard(cornerRadius: 12) {
+                        LiquidFireCard(cornerRadius: 8) {
                             Button {
                                 intensity = 0.65
                                 ambientIntensity = 0.85
@@ -101,7 +101,7 @@ struct LiquidFireSettings: View {
                         settingsRow("About", "info.circle")
                         settingsRow("Preview", "eye")
                     }
-                    .padding(8)
+                    .padding(7)
                 }
             }
             .foregroundStyle(.white)
@@ -112,8 +112,9 @@ struct LiquidFireSettings: View {
 
     private func sectionTitle(_ title: String) -> some View {
         Text(title)
-            .font(.system(size: 12, weight: .semibold))
-            .foregroundStyle(.orange)
+            .font(.system(size: 14, weight: .bold))
+            .foregroundStyle(.white)
+            .shadow(color: .black, radius: 3)
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.top, 8)
     }
@@ -126,7 +127,7 @@ struct LiquidFireSettings: View {
             ZStack {
                 LiquidFireBackground()
 
-                LiquidFireCard(cornerRadius: 14) {
+                LiquidFireCard(cornerRadius: 8) {
                     Text(title)
                         .font(.title2)
                 }
@@ -134,7 +135,7 @@ struct LiquidFireSettings: View {
             }
             .navigationTitle(title)
         } label: {
-            LiquidFireCard(cornerRadius: 12) {
+            LiquidFireCard(cornerRadius: 8) {
                 HStack(spacing: 12) {
                     Image(systemName: icon)
                         .foregroundStyle(.orange)
@@ -145,7 +146,7 @@ struct LiquidFireSettings: View {
                     Spacer()
 
                     Image(systemName: "chevron.right")
-                        .foregroundStyle(.gray)
+                        .foregroundStyle(.white.opacity(0.65))
                 }
             }
         }

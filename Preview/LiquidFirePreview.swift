@@ -1,58 +1,109 @@
 import SwiftUI
 
 struct LiquidFirePreview: View {
-    var body: some View {
-        ZStack {
+    @AppStorage("fireIntensity") private var intensity = 0.65
+    @AppStorage("fireSpeed") private var speed = 0.40
+    @AppStorage("fireAnimations") private var animationEnabled = true
 
-            ScrollView {
-                VStack(spacing: 6) {
-                    Text("LIQUID FIRE V11")
-                        .font(.system(size: 30, weight: .bold))
+    var body: some View {
+        ScrollView(showsIndicators: false) {
+            VStack(spacing: 7) {
+                HStack(spacing: 8) {
+                    Image(systemName: "flame.fill")
+                        .font(.system(size: 27))
                         .foregroundStyle(.orange)
 
-                    HStack(spacing: 6) {
-                        LiquidFireCard {
-                            Text("Widget 1")
-                        }
+                    Text("Liquid Fire")
+                        .font(.system(size: 27, weight: .bold))
+                        .foregroundStyle(.white)
 
-                        LiquidFireCard {
-                            Text("Widget 2")
-                        }
-                    }
+                    Spacer()
 
-                    LiquidFireCard(cornerRadius: 22) {
-                        VStack(spacing: 6) {
-                            Text("Liquid Fire")
-                                .font(.system(size: 34, weight: .bold))
-
-                            LiquidFireTexture()
-                                .frame(height: 24)
-                        }
-                    }
-
-                    LiquidFireCard(cornerRadius: 20) {
-                        LiquidFireTexture()
-                            .frame(height: 120)
-                    }
-
-                    ForEach(1...4, id: \.self) { item in
-                        LiquidFireCard(cornerRadius: 14) {
-                            HStack {
-                                Text("Settings \(item)")
-                                Spacer()
-                                Image(systemName: "chevron.right")
-                            }
-                        }
-                    }
-
+                    Image(systemName: "bell")
+                        .font(.system(size: 21))
+                        .foregroundStyle(.white)
                 }
-                .padding(6)
+                .padding(.horizontal, 6)
+
+                Text("VOLCANIC INTERFACE V12")
+                    .font(.system(size: 11, weight: .semibold))
+                    .foregroundStyle(.white.opacity(0.9))
+
+                HStack(spacing: 7) {
+                    metric("Surface", "ACTIVE")
+                    metric("Engine", "METAL")
+                }
+
+                LiquidFireCard(cornerRadius: 8) {
+                    VStack(spacing: 3) {
+                        Text("VOLCANIC SURFACE")
+                            .font(.system(size: 12, weight: .semibold))
+                            .foregroundStyle(.white.opacity(0.8))
+
+                        Text("Liquid Metal")
+                            .font(.system(size: 38, weight: .bold))
+                            .foregroundStyle(.orange)
+
+                        Text("Dynamic texture")
+                            .font(.system(size: 14))
+                            .foregroundStyle(.white.opacity(0.85))
+
+                        LiquidFireTexture()
+                            .frame(height: 18)
+                    }
+                    .frame(minHeight: 110)
+                }
+
+                HStack(spacing: 7) {
+                    metric("Intensity", "\(Int(intensity * 100))%")
+                    metric("Motion", "\(Int(speed * 100))%")
+                }
+
+                LiquidFireCard(cornerRadius: 8) {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("SURFACE ACTIVITY")
+                            .font(.system(size: 12, weight: .semibold))
+
+                        LiquidFireTexture()
+                            .frame(height: 155)
+                    }
+                }
+
+                LiquidFireCard(cornerRadius: 6) {
+                    HStack(spacing: 8) {
+                        Circle()
+                            .fill(Color.orange)
+                            .frame(width: 8, height: 8)
+
+                        Text(animationEnabled
+                             ? "Dynamic surface active"
+                             : "Static surface")
+
+                        Spacer()
+
+                        Image(systemName: "flame.fill")
+                            .foregroundStyle(.orange)
+                    }
+                    .font(.system(size: 13, weight: .medium))
+                }
             }
+            .padding(.horizontal, 7)
+            .padding(.vertical, 4)
         }
         .preferredColorScheme(.dark)
     }
-}
 
-#Preview {
-    LiquidFirePreview()
+    private func metric(_ label: String, _ value: String) -> some View {
+        LiquidFireCard(cornerRadius: 8) {
+            VStack(spacing: 3) {
+                Text(label)
+                    .font(.system(size: 12))
+                    .foregroundStyle(.white.opacity(0.8))
+
+                Text(value)
+                    .font(.system(size: 23, weight: .bold))
+            }
+            .frame(minHeight: 48)
+        }
+    }
 }

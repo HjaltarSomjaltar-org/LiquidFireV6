@@ -38,7 +38,9 @@ struct LiquidFireNavigation: View {
             .frame(maxWidth: .infinity,
                    maxHeight: .infinity)
 
-            LiquidFireCard(cornerRadius: 8) {
+            VStack(spacing: 5) {
+                LiquidFireTexture()
+                    .frame(height: 3)
                 HStack(spacing: 0) {
                     ForEach(0..<5, id: \.self) { index in
                         Button {
@@ -47,11 +49,11 @@ struct LiquidFireNavigation: View {
                             VStack(spacing: 2) {
                                 Image(systemName: icons[index])
                                     .font(.system(
-                                        size: index == 2 ? 24 : 19
+                                        size: index == 2 ? 29 : 23
                                     ))
 
                                 Text(titles[index])
-                                    .font(.system(size: 10))
+                                    .font(.system(size: 11, weight: .medium))
                             }
                             .foregroundStyle(
                                 selectedTab == index
@@ -63,10 +65,14 @@ struct LiquidFireNavigation: View {
                     }
                 }
             }
+            .padding(.vertical, 7)
+            .background(Color.black.opacity(0.82))
             .padding(.horizontal, 6)
             .padding(.bottom, 2)
         }
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Color.black.ignoresSafeArea())
         .preferredColorScheme(.dark)
     }
 }
