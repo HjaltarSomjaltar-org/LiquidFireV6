@@ -124,7 +124,7 @@ half4 moltenLava(
         * halo * reflections;
 
     result *= 0.85 + grain * 0.15;
-    result *= clamp(intensity, 0.0, 1.0);
+    result *= clamp(intensity, 0.0, 1.0) * (1.0 + edgeHeat * 0.20);
 
     return half4(
         half3(clamp(result, 0.0, 1.0)) * color.a,

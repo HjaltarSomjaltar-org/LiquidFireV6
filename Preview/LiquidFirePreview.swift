@@ -28,10 +28,14 @@ struct LiquidFirePreview: View {
                         .foregroundStyle(.white)
                 }
                 .padding(.horizontal, 6)
+                .shadow(color: .black.opacity(0.95), radius: 5)
+                .shadow(color: .black.opacity(0.85), radius: 10)
 
-                Text("VOLCANIC INTERFACE V14")
+                Text("VOLCANIC INTERFACE V15")
                     .font(.system(size: 11, weight: .semibold))
                     .foregroundStyle(.white.opacity(0.9))
+                    .shadow(color: .black, radius: 4)
+                    .shadow(color: .black.opacity(0.9), radius: 8)
 
                 HStack(spacing: 7) {
                     metric("Surface", "ACTIVE")

@@ -78,7 +78,7 @@ struct LiquidFireCard<Content: View>: View {
                                     .fill(Color(red: 0.85, green: 0.12, blue: 0.01), style: FillStyle(eoFill: true))
 
                                     .blur(radius: 4)
-                                    .opacity(0.38 * intensity)
+                                    .opacity(0.46 * intensity)
                             }
 
                             border

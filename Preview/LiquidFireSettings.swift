@@ -16,6 +16,8 @@ struct LiquidFireSettings: View {
                     VStack(spacing: 6) {
                         Text("Settings")
                             .font(.system(size: 32, weight: .bold))
+                            .shadow(color: .black, radius: 5)
+                            .shadow(color: .black.opacity(0.9), radius: 10)
                             .frame(maxWidth: .infinity,
                                    alignment: .leading)
 
@@ -115,7 +117,8 @@ struct LiquidFireSettings: View {
         Text(title)
             .font(.system(size: 14, weight: .bold))
             .foregroundStyle(.white)
-            .shadow(color: .black, radius: 3)
+            .shadow(color: .black, radius: 4)
+            .shadow(color: .black.opacity(0.9), radius: 8)
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.top, 8)
     }
@@ -131,6 +134,8 @@ struct LiquidFireSettings: View {
                 LiquidFireCard(cornerRadius: 8) {
                     Text(title)
                         .font(.title2)
+                        .shadow(color: .black, radius: 5)
+                        .shadow(color: .black.opacity(0.9), radius: 10)
                 }
                 .padding(20)
             }

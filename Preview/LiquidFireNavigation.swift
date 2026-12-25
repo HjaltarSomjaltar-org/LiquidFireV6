@@ -18,7 +18,7 @@ struct LiquidFireNavigation: View {
 
     var body: some View {
         ZStack {
-            if selectedTab != 4 {
+            Group {
                 LiquidFireBackground()
                     .ignoresSafeArea()
             }
@@ -75,20 +75,13 @@ struct LiquidFireNavigation: View {
             .background(
                 LinearGradient(
                     colors: [
-                        Color.black.opacity(0.35),
-                        Color.black.opacity(0.72)
+                        Color.black.opacity(0.22),
+                        Color.black.opacity(0.48)
                     ],
                     startPoint: .top,
                     endPoint: .bottom
                 )
             )
-            .background {
-                if selectedTab == 4 {
-                    LiquidFireTexture()
-                        .opacity(0.55)
-                        .allowsHitTesting(false)
-                }
-            }
             .padding(.horizontal, 6)
             .padding(.bottom, 2)
         }
