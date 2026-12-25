@@ -3,11 +3,10 @@ import SwiftUI
 struct LiquidFirePreview: View {
     var body: some View {
         ZStack {
-            LiquidFireBackground()
 
             ScrollView {
                 VStack(spacing: 6) {
-                    Text("LIQUID FIRE V8")
+                    Text("LIQUID FIRE V9")
                         .font(.system(size: 30, weight: .bold))
                         .foregroundStyle(.orange)
 

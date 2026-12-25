@@ -36,100 +36,162 @@ struct LiquidFireBackground: View {
                     let w = Double(size.width)
                     let h = Double(size.height)
 
-                    for river in 0..<6 {
-                        var path = Path()
-                        let phase = Double(river) * 1.73
+                    let power = min(1.0, max(0.0, ambientIntensity))
 
-                        for y in stride(from: 0.0, through: h, by: 3.0) {
-                            let wave = sin(y * 0.018 + t * 0.6 + phase)
-                            let detail = sin(y * 0.047 - t * 0.4 + phase)
-                            let x = w * Double(river) / 5.0
-                                + wave * 28 + detail * 12
+                    for river in 0..<7 {
+                        let seed = Double(river) * 2.37
 
-                            let point = CGPoint(x: x, y: y)
+                        for layer in 0..<5 {
+                            var left: [CGPoint] = []
+                            var right: [CGPoint] = []
 
-                            if y == 0 {
-                                path.move(to: point)
-                            } else {
-                                path.addLine(to: point)
+                            let scale = 1.0 - Double(layer) * 0.18
+
+                            for step in 0...120 {
+                                let p = Double(step) / 120.0
+                                let y = h * p
+
+                                let drift = sin(p * 8 + seed + t * 0.35)
+                                let ripple = sin(p * 23 - t * 0.55 + seed)
+                                let detail = sin(p * 51 + t * 0.7)
+
+                                let x = w * Double(river) / 6.0
+                                    + drift * 38 + ripple * 17
+
+                                let swell = sin(p * 17 + seed - t * 0.45)
+                                let width = (16 + 10 * swell + 4 * detail) * scale
+
+                                left.append(CGPoint(
+                                    x: x - width,
+                                    y: y
+                                ))
+
+                                right.append(CGPoint(
+                                    x: x + width * (0.8 + 0.2 * ripple),
+                                    y: y
+                                ))
                             }
-                        }
 
-                        if reflectionsEnabled {
-                            var glow = context
-                            glow.addFilter(.blur(radius: 12))
-                            glow.stroke(
-                                path,
-                                with: .color(Color.orange.opacity(0.55 * ambientIntensity)),
-                                lineWidth: 24
-                            )
-                        }
+                            var ribbon = Path()
+                            ribbon.addLines(left)
+                            ribbon.addLines(Array(right.reversed()))
+                            ribbon.closeSubpath()
 
-                        let layers: [(Double, Color)] = [
-                            (34, Color(red: 0.30, green: 0.008, blue: 0)),
-                            (20, Color(red: 0.65, green: 0.025, blue: 0)),
-                            (10, Color(red: 0.95, green: 0.12, blue: 0)),
-                            (4, Color(red: 1, green: 0.42, blue: 0.015)),
-                            (1.5, Color(red: 1, green: 0.78, blue: 0.18))
-                        ]
+                            let palette: [Color] = [
+                                Color(red: 0.28, green: 0.008, blue: 0),
+                                Color(red: 0.62, green: 0.025, blue: 0),
+                                Color(red: 0.94, green: 0.10, blue: 0),
+                                Color(red: 1.0, green: 0.34, blue: 0.01),
+                                Color(red: 1.0, green: 0.72, blue: 0.12)
+                            ]
 
-                        for (width, color) in layers {
-                            context.stroke(
-                                path,
-                                with: .color(color.opacity(ambientIntensity)),
-                                style: StrokeStyle(
-                                    lineWidth: CGFloat(width),
-                                    lineCap: .round,
-                                    lineJoin: .round
+                            let hot = palette[layer]
+                            let cold = palette[max(0, layer - 2)]
+
+                            if layer == 0 && reflectionsEnabled {
+                                var glow = context
+                                glow.addFilter(.blur(radius: 16))
+                                glow.fill(
+                                    ribbon,
+                                    with: .color(Color.orange.opacity(0.35 * power))
+                                )
+                            }
+
+                            context.fill(
+                                ribbon,
+                                with: .linearGradient(
+                                    Gradient(colors: [
+                                        cold.opacity(power),
+                                        hot.opacity(power),
+                                        cold.opacity(power),
+                                        hot.opacity(power)
+                                    ]),
+                                    startPoint: CGPoint(x: 0, y: 0),
+                                    endPoint: CGPoint(x: w, y: h)
                                 )
                             )
                         }
                     }
 
-                    for i in 0..<18 {
-                        let phase = Double(i) * 1.91
-                        let y = h * Double(i) / 18.0
-                        let sway = sin(t * 0.8 + phase) * 14
-                        let length = 35 + 22 * sin(t + phase)
-                        let x = i % 2 == 0 ? 0.0 : w
-                        let dir = i % 2 == 0 ? 1.0 : -1.0
+                    for i in 0..<24 {
+                        let seed = Double(i) * 2.19
+                        let side = i % 2 == 0 ? 1.0 : -1.0
+                        let x = side > 0 ? 0.0 : w
+                        let y = h * Double(i) / 24.0
+
+                        let reach = 25 + 18 * sin(t * 0.8 + seed)
+                        let rise = 55 + 30 * sin(t * 0.6 + seed)
+                        let curl = 14 * sin(t * 1.1 + seed)
 
                         var flame = Path()
-                        flame.move(to: CGPoint(x: x, y: y))
-                        flame.addQuadCurve(
-                            to: CGPoint(x: x + dir * length, y: y - 45),
-                            control: CGPoint(x: x + dir * 55, y: y + sway)
+                        flame.move(to: CGPoint(x: x, y: y + 22))
+
+                        flame.addCurve(
+                            to: CGPoint(x: x + side * reach, y: y - rise),
+                            control1: CGPoint(x: x + side * 55, y: y + 5),
+                            control2: CGPoint(x: x + side * curl, y: y - rise * 0.45)
                         )
-                        flame.addQuadCurve(
-                            to: CGPoint(x: x, y: y + 25),
-                            control: CGPoint(x: x + dir * 12, y: y - 10)
+
+                        flame.addCurve(
+                            to: CGPoint(x: x, y: y + 22),
+                            control1: CGPoint(x: x + side * 8, y: y - rise * 0.7),
+                            control2: CGPoint(x: x + side * 20, y: y - 12)
                         )
+
                         flame.closeSubpath()
 
                         context.fill(
                             flame,
                             with: .linearGradient(
                                 Gradient(colors: [
-                                    Color.red.opacity(ambientIntensity),
-                                    Color.orange.opacity(ambientIntensity),
-                                    Color.yellow.opacity(0.7 * ambientIntensity)
+                                    Color(red: 0.75, green: 0.025, blue: 0).opacity(power),
+                                    Color.orange.opacity(power),
+                                    Color(red: 1, green: 0.65, blue: 0.08).opacity(power * 0.65),
+                                    Color.clear
                                 ]),
-                                startPoint: CGPoint(x: x, y: y + 25),
-                                endPoint: CGPoint(x: x + dir * length, y: y - 45)
+                                startPoint: CGPoint(x: x, y: y + 22),
+                                endPoint: CGPoint(x: x + side * reach, y: y - rise)
                             )
                         )
                     }
 
-                    for i in 0..<48 {
-                        let p = Double(i)
-                        let x = w * (0.5 + 0.48 * sin(p * 7.31 + t * 0.12))
-                        let offset = (p * 73 + t * 16).truncatingRemainder(dividingBy: max(1, h))
+                    for i in 0..<64 {
+                        let seed = Double(i)
+                        let drift = sin(seed * 4.71 + t * 0.18)
+                        let x = w * (0.5 + 0.48 * drift)
+
+                        let velocity = 9 + Double(i % 7) * 3
+                        let travel = seed * 97 + t * velocity
+                        let offset = travel.truncatingRemainder(
+                            dividingBy: max(1, h)
+                        )
+
                         let y = h - offset
-                        let r = 0.8 + 1.5 * abs(sin(p + t))
+                        let heat = 0.5 + 0.5 * sin(seed + t * 1.4)
+                        let r = 0.6 + heat * 2.2
+
+                        let ember = Path(ellipseIn: CGRect(
+                            x: x, y: y, width: r, height: r
+                        ))
+
+                        let color = Color(
+                            red: 1,
+                            green: 0.18 + heat * 0.62,
+                            blue: heat * 0.08
+                        )
+
+                        if reflectionsEnabled && heat > 0.85 {
+                            var glow = context
+                            glow.addFilter(.blur(radius: 3))
+                            glow.fill(
+                                ember,
+                                with: .color(color.opacity(power))
+                            )
+                        }
 
                         context.fill(
-                            Path(ellipseIn: CGRect(x: x, y: y, width: r, height: r)),
-                            with: .color(Color.orange.opacity(ambientIntensity))
+                            ember,
+                            with: .color(color.opacity(power * heat))
                         )
                     }
                 }

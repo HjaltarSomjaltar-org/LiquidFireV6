@@ -17,7 +17,7 @@ struct LiquidFireNavigation: View {
     ]
 
     var body: some View {
-        VStack(spacing: 0) {
+        VStack(spacing: 6) {
             Group {
                 switch selectedTab {
                 case 0:
@@ -26,7 +26,6 @@ struct LiquidFireNavigation: View {
                     LiquidFireSettings()
                 default:
                     ZStack {
-                        LiquidFireBackground()
                         Text(titles[selectedTab])
                             .font(.largeTitle.bold())
                             .foregroundStyle(.white)
@@ -64,7 +63,7 @@ struct LiquidFireNavigation: View {
             .padding(.horizontal, 6)
             .padding(.bottom, 2)
         }
-        .background(Color.black)
+        .background { LiquidFireBackground() }
         .preferredColorScheme(.dark)
     }
 }

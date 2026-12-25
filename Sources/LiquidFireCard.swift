@@ -55,58 +55,77 @@ struct LiquidFireCard<Content: View>: View {
                             cornerRadius: radius
                         )
 
+                        let power = min(1.0, max(0.0, intensity))
+
+                        if reflectionsEnabled {
+                            var glow = context
+                            glow.addFilter(.blur(radius: 5))
+                            glow.stroke(
+                                path,
+                                with: .color(Color.orange.opacity(0.28 * power)),
+                                lineWidth: 7
+                            )
+                        }
+
                         context.stroke(
                             path,
                             with: .color(
-                                Color(red: 0.38, green: 0.025, blue: 0).opacity(intensity)
+                                Color(red: 0.30, green: 0.008, blue: 0)
+                                    .opacity(power)
                             ),
-                            lineWidth: 4
+                            lineWidth: 5
                         )
 
+                        for i in 0..<96 {
+                            let p = Double(i) / 96.0
+                            let angle = p * 2.0 * Double.pi
 
-                        for i in 0..<240 {
-                            let a = CGFloat(i) / 240
-                            let b = min(1.0, CGFloat(i + 2) / 240)
+                            let wave = sin(angle * 5 + t * 1.2)
+                            let ripple = sin(angle * 13 - t * 0.8)
+                            let detail = sin(angle * 23 + t * 0.5)
 
-                            let wave =
-                                sin(Double(i) * 0.155 + t * 1.4) +
-                                0.5 * sin(Double(i) * 0.435 - t * 0.9)
+                            let heat = min(1.0, max(0.0,
+                                0.5 + wave * 0.28
+                                + ripple * 0.15 + detail * 0.07
+                            ))
 
-                            let heat = (wave + 1.5) / 3.0
-                            let moltenColor = Color(
-                                red: 0.35 + 0.65 * heat,
-                                green: 0.015 + 0.42 * pow(heat, 3.0),
-                                blue: 0.005 + 0.06 * pow(heat, 5.0)
-                            )
+                            let a = CGFloat(i) / 96.0
+                            let b = min(1.0, CGFloat(i + 2) / 96.0)
 
                             let segment = path.trimmedPath(
                                 from: a,
                                 to: b
                             )
 
-                            let width = CGFloat(
-                                2.0 + heat * 1.8
+                            let molten = Color(
+                                red: 0.48 + 0.52 * heat,
+                                green: 0.012 + 0.58 * pow(heat, 2.8),
+                                blue: 0.003 + 0.10 * pow(heat, 4)
                             )
+
+                            let width = CGFloat(2.0 + heat * 2.6)
 
                             context.stroke(
                                 segment,
-                                with: .color(moltenColor.opacity(intensity)),
+                                with: .color(molten.opacity(power)),
                                 style: StrokeStyle(
                                     lineWidth: width,
-                                    lineCap: .round
+                                    lineCap: .round,
+                                    lineJoin: .round
                                 )
                             )
 
-                            if reflectionsEnabled && heat > 0.78 {
-                                var glow = context
-                                glow.addFilter(.blur(radius: 3))
-
-                                glow.stroke(
+                            if heat > 0.72 {
+                                context.stroke(
                                     segment,
                                     with: .color(
-                                        moltenColor.opacity(0.35 * intensity)
+                                        Color(red: 1, green: 0.78, blue: 0.22)
+                                            .opacity(power * heat * 0.65)
                                     ),
-                                    lineWidth: width + 2
+                                    style: StrokeStyle(
+                                        lineWidth: 0.8,
+                                        lineCap: .round
+                                    )
                                 )
                             }
                         }
