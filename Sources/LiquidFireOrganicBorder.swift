@@ -13,10 +13,10 @@ struct LiquidFireOrganicBorder: Shape {
         let outer = rect.insetBy(dx: 1, dy: 1)
         let t = phase * 0.35
 
-        let left = CGFloat(3.5 + 1.8 * sin(t))
-        let right = CGFloat(3.5 + 1.8 * cos(t * 0.8))
-        let top = CGFloat(3.5 + 1.6 * sin(t + 1.4))
-        let bottom = CGFloat(3.5 + 1.6 * cos(t + 2.1))
+        let left = CGFloat(4.55 + 2.34 * sin(t))
+        let right = CGFloat(4.55 + 2.34 * cos(t * 0.8))
+        let top = CGFloat(4.55 + 2.08 * sin(t + 1.4))
+        let bottom = CGFloat(4.55 + 2.08 * cos(t + 2.1))
 
         let inner = CGRect(
             x: outer.minX + left,

@@ -42,7 +42,7 @@ struct LiquidFireNavigation: View {
 
             VStack(spacing: 5) {
                 LiquidFireTexture()
-                    .frame(height: 3)
+                    .frame(height: 5)
                 HStack(spacing: 0) {
                     ForEach(0..<5, id: \.self) { index in
                         Button {
@@ -56,6 +56,10 @@ struct LiquidFireNavigation: View {
 
                                 Text(titles[index])
                                     .font(.system(size: 11, weight: .medium))
+                                Capsule()
+                                    .fill(selectedTab == index ? Color.orange : Color.clear)
+                                    .frame(width: 20, height: 2)
+                                    .shadow(color: selectedTab == index ? .orange.opacity(0.7) : .clear, radius: 3)
                             }
                             .foregroundStyle(
                                 selectedTab == index
@@ -68,7 +72,23 @@ struct LiquidFireNavigation: View {
                 }
             }
             .padding(.vertical, 7)
-            .background(Color.black.opacity(0.82))
+            .background(
+                LinearGradient(
+                    colors: [
+                        Color.black.opacity(0.35),
+                        Color.black.opacity(0.72)
+                    ],
+                    startPoint: .top,
+                    endPoint: .bottom
+                )
+            )
+            .background {
+                if selectedTab == 4 {
+                    LiquidFireTexture()
+                        .opacity(0.55)
+                        .allowsHitTesting(false)
+                }
+            }
             .padding(.horizontal, 6)
             .padding(.bottom, 2)
         }

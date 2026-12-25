@@ -52,7 +52,7 @@ half4 moltenLava(
 ) {
     float2 uv = (position + origin) / 850.0;
 
-    float2 p = uv * 5.2;
+    float2 p = uv * 4.4;
     float t = time * 0.24;
 
     float2 q = float2(
@@ -65,20 +65,20 @@ half4 moltenLava(
         lavaFBM(p + 4.2 * q + float2(8.3 - t, 2.8))
     );
 
-    float2 flow = p + 5.2 * r;
+    float2 flow = p + 4.6 * r;
 
     float field = lavaFBM(flow);
-    float detail = lavaFBM(flow * 2.8);
-    float grain = lavaNoise(flow * 28.0);
+    float detail = lavaFBM(flow * 2.2);
+    float grain = lavaNoise(flow * 22.0);
 
     float cracks = abs(field - 0.48);
 
     float molten = 1.0 - smoothstep(
-        0.014, 0.072, cracks
+        0.018, 0.092, cracks
     );
 
     float core = 1.0 - smoothstep(
-        0.003, 0.022, cracks
+        0.004, 0.028, cracks
     );
 
     float heat = clamp(

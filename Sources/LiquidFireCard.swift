@@ -26,11 +26,23 @@ struct LiquidFireCard<Content: View>: View {
         )
 
         content
-            .padding(10)
+            .padding(12)
             .frame(maxWidth: .infinity)
             .foregroundStyle(.white)
             .background {
-                shape.fill(Color.black)
+                shape.fill(
+                    LinearGradient(
+                        colors: [
+                            Color(red: 0.075, green: 0.035, blue: 0.022),
+                            Color(red: 0.018, green: 0.012, blue: 0.010),
+                            Color.black,
+                            Color(red: 0.035, green: 0.015, blue: 0.008)
+                        ],
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    )
+                )
+                .shadow(color: .black.opacity(0.85), radius: 5, x: 0, y: 3)
             }
             .overlay {
                 GeometryReader { geometry in
@@ -52,7 +64,7 @@ struct LiquidFireCard<Content: View>: View {
                             .float(Float(intensity)),
                             .float(reflectionsEnabled ? 1.0 : 0.0),
                             .float2(Float(geometry.frame(in: .global).minX), Float(geometry.frame(in: .global).minY)),
-                            .float(0.85)
+                            .float(1.0)
                         )
 
                         let border = LiquidFireOrganicBorder(
@@ -65,8 +77,8 @@ struct LiquidFireCard<Content: View>: View {
                                 border
                                     .fill(Color(red: 0.85, green: 0.12, blue: 0.01), style: FillStyle(eoFill: true))
 
-                                    .blur(radius: 5)
-                                    .opacity(0.30 * intensity)
+                                    .blur(radius: 4)
+                                    .opacity(0.38 * intensity)
                             }
 
                             border

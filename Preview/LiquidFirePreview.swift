@@ -6,6 +6,10 @@ struct LiquidFirePreview: View {
     @AppStorage("fireAnimations") private var animationEnabled = true
 
     var body: some View {
+        GeometryReader { geometry in
+            let availableHeight = geometry.size.height
+            let mainHeight = max(110, availableHeight * 0.19)
+            let textureHeight = max(155, availableHeight - 475)
         ScrollView(showsIndicators: false) {
             VStack(spacing: 7) {
                 HStack(spacing: 8) {
@@ -25,7 +29,7 @@ struct LiquidFirePreview: View {
                 }
                 .padding(.horizontal, 6)
 
-                Text("VOLCANIC INTERFACE V13")
+                Text("VOLCANIC INTERFACE V14")
                     .font(.system(size: 11, weight: .semibold))
                     .foregroundStyle(.white.opacity(0.9))
 
@@ -41,7 +45,7 @@ struct LiquidFirePreview: View {
                             .foregroundStyle(.white.opacity(0.8))
 
                         Text("Liquid Metal")
-                            .font(.system(size: 38, weight: .bold))
+                            .font(.system(size: 42, weight: .bold))
                             .foregroundStyle(.orange)
 
                         Text("Dynamic texture")
@@ -49,9 +53,9 @@ struct LiquidFirePreview: View {
                             .foregroundStyle(.white.opacity(0.85))
 
                         LiquidFireTexture()
-                            .frame(height: 18)
+                            .frame(height: 24)
                     }
-                    .frame(minHeight: 110)
+                    .frame(minHeight: mainHeight)
                 }
 
                 HStack(spacing: 7) {
@@ -65,7 +69,7 @@ struct LiquidFirePreview: View {
                             .font(.system(size: 12, weight: .semibold))
 
                         LiquidFireTexture()
-                            .frame(height: 155)
+                            .frame(height: textureHeight)
                     }
                 }
 
@@ -89,6 +93,7 @@ struct LiquidFirePreview: View {
             }
             .padding(.horizontal, 7)
             .padding(.vertical, 4)
+        }
         }
         .preferredColorScheme(.dark)
     }

@@ -38,7 +38,7 @@ struct LiquidFireBackground: View {
                         ShaderLibrary.moltenLava(
                             .float2(geometry.size),
                             .float(Float(time)),
-                            .float(Float(ambientIntensity)),
+                            .float(Float(ambientIntensity * 0.80)),
                             .float(reflectionsEnabled ? 1.0 : 0.0),
                             .float2(Float(geometry.frame(in: .global).minX), Float(geometry.frame(in: .global).minY)),
                             .float(0.0)
