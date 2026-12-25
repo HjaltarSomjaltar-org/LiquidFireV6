@@ -74,7 +74,7 @@ half4 moltenLava(
     float cracks = abs(field - 0.48);
 
     float molten = 1.0 - smoothstep(
-        0.018, 0.085, cracks
+        0.014, 0.072, cracks
     );
 
     float core = 1.0 - smoothstep(
@@ -110,11 +110,16 @@ half4 moltenLava(
         smoothstep(0.72, 1.0, heat)
     );
 
+    float depth = smoothstep(0.20, 0.78, detail);
+    rock *= 0.55 + depth * 0.65;
+    lava *= 0.72 + depth * 0.28;
+    float highlight = pow(core, 3.0) * depth;
+    lava += float3(0.14, 0.065, 0.008) * highlight * reflections;
     float3 result = mix(rock, lava, molten);
     float3 hotEdge = mix(float3(0.38, 0.012, 0.0), float3(1.0, 0.25, 0.008), detail);
-    result = mix(result, max(result, hotEdge), clamp(edgeHeat, 0.0, 1.0));
+    result = mix(result, max(result, hotEdge), clamp(edgeHeat * (0.45 + detail * 0.55), 0.0, 1.0));
 
-    float halo = exp(-cracks * 24.0);
+    float halo = exp(-cracks * 32.0);
     result += float3(0.22, 0.035, 0.0)
         * halo * reflections;
 

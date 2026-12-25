@@ -55,27 +55,25 @@ struct LiquidFireCard<Content: View>: View {
                             .float(0.85)
                         )
 
+                        let border = LiquidFireOrganicBorder(
+                            radius: min(cornerRadius, 8),
+                            phase: time
+                        )
+
                         ZStack {
                             if reflectionsEnabled {
-                                shape
-                                    .stroke(Color.white, lineWidth: 11)
-                                    .colorEffect(shader)
-                                    .blur(radius: 6)
-                                    .opacity(0.42)
+                                border
+                                    .fill(Color(red: 0.85, green: 0.12, blue: 0.01), style: FillStyle(eoFill: true))
+
+                                    .blur(radius: 5)
+                                    .opacity(0.30 * intensity)
                             }
 
-                            shape
-                                .stroke(
-                                    Color(red: 0.35, green: 0.015, blue: 0),
-                                    lineWidth: 5
-                                )
-                                .opacity(intensity)
-
-                            shape
-                                .stroke(Color.white, lineWidth: 4)
+                            border
+                                .fill(Color.white, style: FillStyle(eoFill: true))
                                 .colorEffect(shader)
                         }
-                        .padding(2)
+                        .padding(1)
                     }
                 }
                 .allowsHitTesting(false)

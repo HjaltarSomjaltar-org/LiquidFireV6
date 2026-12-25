@@ -25,7 +25,7 @@ struct LiquidFirePreview: View {
                 }
                 .padding(.horizontal, 6)
 
-                Text("VOLCANIC INTERFACE V12")
+                Text("VOLCANIC INTERFACE V13")
                     .font(.system(size: 11, weight: .semibold))
                     .foregroundStyle(.white.opacity(0.9))
 

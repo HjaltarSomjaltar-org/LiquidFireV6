@@ -14,4 +14,6 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.demo.liquidfirev6
         GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        TARGETED_DEVICE_FAMILY: "1,2"
         SWIFT_VERSION: "5.0"

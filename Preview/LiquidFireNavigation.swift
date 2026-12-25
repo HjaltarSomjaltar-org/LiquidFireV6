@@ -18,8 +18,10 @@ struct LiquidFireNavigation: View {
 
     var body: some View {
         ZStack {
-            LiquidFireBackground()
-                .ignoresSafeArea()
+            if selectedTab != 4 {
+                LiquidFireBackground()
+                    .ignoresSafeArea()
+            }
         VStack(spacing: 6) {
             Group {
                 switch selectedTab {
