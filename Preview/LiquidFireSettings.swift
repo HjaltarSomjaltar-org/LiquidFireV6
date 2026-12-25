@@ -1,11 +1,11 @@
 import SwiftUI
 
 struct LiquidFireSettings: View {
-    @AppStorage("fireAnimations") private var animationEnabled = true
-    @AppStorage("fireReflections") private var reflectionsEnabled = true
-    @AppStorage("fireIntensity") private var intensity = 0.65
-    @AppStorage("fireSpeed") private var speed = 0.40
-    @AppStorage("ambientFireIntensity") private var ambientIntensity = 0.85
+    @AppStorage("fireAnimations") private var animationEnabled = LiquidFireConfiguration.animationsEnabled
+    @AppStorage("fireReflections") private var reflectionsEnabled = LiquidFireConfiguration.reflectionsEnabled
+    @AppStorage("fireIntensity") private var intensity = LiquidFireConfiguration.intensity
+    @AppStorage("fireSpeed") private var speed = LiquidFireConfiguration.speed
+    @AppStorage("ambientFireIntensity") private var ambientIntensity = LiquidFireConfiguration.ambientIntensity
 
     var body: some View {
         NavigationStack {
@@ -86,11 +86,11 @@ struct LiquidFireSettings: View {
 
                         LiquidFireCard(cornerRadius: 8) {
                             Button {
-                                intensity = 0.65
-                                ambientIntensity = 0.85
-                                speed = 0.40
-                                animationEnabled = true
-                                reflectionsEnabled = true
+                                intensity = LiquidFireConfiguration.intensity
+                                ambientIntensity = LiquidFireConfiguration.ambientIntensity
+                                speed = LiquidFireConfiguration.speed
+                                animationEnabled = LiquidFireConfiguration.animationsEnabled
+                                reflectionsEnabled = LiquidFireConfiguration.reflectionsEnabled
                             } label: {
                                 Label("Reset to defaults", systemImage: "arrow.counterclockwise")
                                     .foregroundStyle(.orange)

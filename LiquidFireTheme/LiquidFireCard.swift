@@ -3,16 +3,16 @@ import SwiftUI
 struct LiquidFireCard<Content: View>: View {
     @Environment(\.accessibilityReduceMotion)
     private var reduceMotion
-    @AppStorage("fireAnimations") private var animationEnabled = true
-    @AppStorage("fireReflections") private var reflectionsEnabled = true
-    @AppStorage("fireIntensity") private var intensity = 0.65
-    @AppStorage("fireSpeed") private var speed = 0.40
+    @AppStorage("fireAnimations") private var animationEnabled = LiquidFireConfiguration.animationsEnabled
+    @AppStorage("fireReflections") private var reflectionsEnabled = LiquidFireConfiguration.reflectionsEnabled
+    @AppStorage("fireIntensity") private var intensity = LiquidFireConfiguration.intensity
+    @AppStorage("fireSpeed") private var speed = LiquidFireConfiguration.speed
 
     let cornerRadius: CGFloat
     let content: Content
 
     init(
-        cornerRadius: CGFloat = 12,
+        cornerRadius: CGFloat = LiquidFireConfiguration.defaultCornerRadius,
         @ViewBuilder content: () -> Content
     ) {
         self.cornerRadius = cornerRadius
@@ -22,7 +22,7 @@ struct LiquidFireCard<Content: View>: View {
 
     var body: some View {
         let shape = LiquidFireOrganicShape(
-            radius: min(cornerRadius, 8)
+            radius: min(cornerRadius, LiquidFireConfiguration.maximumCornerRadius)
         )
 
         content
@@ -48,7 +48,7 @@ struct LiquidFireCard<Content: View>: View {
                 GeometryReader { geometry in
                     TimelineView(
                         .animation(
-                            minimumInterval: 1.0 / 30.0,
+                            minimumInterval: LiquidFireConfiguration.frameInterval,
                             paused: reduceMotion ||
                                 !animationEnabled || speed == 0
                         )
@@ -56,7 +56,7 @@ struct LiquidFireCard<Content: View>: View {
                         let elapsed = LiquidFireClock.elapsed(at: frame.date)
                         let time = (reduceMotion ||
                             !animationEnabled || speed == 0)
-                            ? 0.0 : elapsed * speed * 2.5
+                            ? 0.0 : elapsed * speed * LiquidFireConfiguration.timeMultiplier
 
                         let shader = ShaderLibrary.moltenLava(
                             .float2(geometry.size),
@@ -64,11 +64,11 @@ struct LiquidFireCard<Content: View>: View {
                             .float(Float(intensity)),
                             .float(reflectionsEnabled ? 1.0 : 0.0),
                             .float2(Float(geometry.frame(in: .global).minX), Float(geometry.frame(in: .global).minY)),
-                            .float(1.0)
+                            .float(LiquidFireConfiguration.cardHeat)
                         )
 
                         let border = LiquidFireOrganicBorder(
-                            radius: min(cornerRadius, 8),
+                            radius: min(cornerRadius, LiquidFireConfiguration.maximumCornerRadius),
                             phase: time
                         )
 
@@ -77,8 +77,8 @@ struct LiquidFireCard<Content: View>: View {
                                 border
                                     .fill(Color(red: 0.85, green: 0.12, blue: 0.01), style: FillStyle(eoFill: true))
 
-                                    .blur(radius: 4)
-                                    .opacity(0.46 * intensity)
+                                    .blur(radius: LiquidFireConfiguration.reflectionBlur)
+                                    .opacity(LiquidFireConfiguration.reflectionOpacity * intensity)
                             }
 
                             border

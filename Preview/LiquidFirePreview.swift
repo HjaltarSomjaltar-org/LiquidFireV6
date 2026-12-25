@@ -1,9 +1,9 @@
 import SwiftUI
 
 struct LiquidFirePreview: View {
-    @AppStorage("fireIntensity") private var intensity = 0.65
-    @AppStorage("fireSpeed") private var speed = 0.40
-    @AppStorage("fireAnimations") private var animationEnabled = true
+    @AppStorage("fireIntensity") private var intensity = LiquidFireConfiguration.intensity
+    @AppStorage("fireSpeed") private var speed = LiquidFireConfiguration.speed
+    @AppStorage("fireAnimations") private var animationEnabled = LiquidFireConfiguration.animationsEnabled
 
     var body: some View {
         GeometryReader { geometry in

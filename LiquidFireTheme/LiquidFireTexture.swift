@@ -1,27 +1,27 @@
 import SwiftUI
 
-struct LiquidFireBackground: View {
+struct LiquidFireTexture: View {
     @Environment(\.accessibilityReduceMotion)
     private var reduceMotion
 
     @AppStorage("fireAnimations")
-    private var animationEnabled = true
+    private var animationEnabled = LiquidFireConfiguration.animationsEnabled
 
     @AppStorage("fireReflections")
-    private var reflectionsEnabled = true
+    private var reflectionsEnabled = LiquidFireConfiguration.reflectionsEnabled
+
+    @AppStorage("fireIntensity")
+    private var intensity = LiquidFireConfiguration.intensity
 
     @AppStorage("fireSpeed")
-    private var speed = 0.40
-
-    @AppStorage("ambientFireIntensity")
-    private var ambientIntensity = 0.85
+    private var speed = LiquidFireConfiguration.speed
 
 
     var body: some View {
         GeometryReader { geometry in
             TimelineView(
                 .animation(
-                    minimumInterval: 1.0 / 30.0,
+                    minimumInterval: LiquidFireConfiguration.frameInterval,
                     paused: reduceMotion ||
                         !animationEnabled || speed == 0
                 )
@@ -29,25 +29,26 @@ struct LiquidFireBackground: View {
                 let elapsed = LiquidFireClock.elapsed(at: frame.date)
                 let time = (reduceMotion ||
                     !animationEnabled || speed == 0)
-                    ? 0.0 : elapsed * speed * 2.5
+                    ? 0.0 : elapsed * speed * LiquidFireConfiguration.timeMultiplier
 
                 Rectangle()
                     .fill(Color.black)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .colorEffect(
                         ShaderLibrary.moltenLava(
                             .float2(geometry.size),
                             .float(Float(time)),
-                            .float(Float(ambientIntensity * 0.80)),
+                            .float(Float(intensity)),
                             .float(reflectionsEnabled ? 1.0 : 0.0),
                             .float2(Float(geometry.frame(in: .global).minX), Float(geometry.frame(in: .global).minY)),
-                            .float(0.0)
+                            .float(LiquidFireConfiguration.textureHeat)
                         )
+                    )
+                    .clipShape(
+                        LiquidFireOrganicShape(radius: 6)
                     )
             }
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .ignoresSafeArea(.container, edges: .all)
         .allowsHitTesting(false)
+        .clipped()
     }
 }

@@ -1,11 +1,11 @@
-name: Build Liquid Fire V15
+name: Build LiquidFireTheme Final
 
 on:
   workflow_dispatch:
   push:
     branches:
       - main
-      - liquid-fire-v15
+      - liquid-fire-theme
 
 jobs:
   build:

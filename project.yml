@@ -9,6 +9,7 @@ targets:
     platform: iOS
     sources:
       - Sources
+      - LiquidFireTheme
       - Preview
     settings:
       base:
