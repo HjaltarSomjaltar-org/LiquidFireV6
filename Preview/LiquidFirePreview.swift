@@ -6,12 +6,12 @@ struct LiquidFirePreview: View {
             LiquidFireBackground()
 
             ScrollView {
-                VStack(spacing: 10) {
-                    Text("LIQUID FIRE V6")
-                        .font(.system(size: 28, weight: .bold))
+                VStack(spacing: 6) {
+                    Text("LIQUID FIRE V7")
+                        .font(.system(size: 30, weight: .bold))
                         .foregroundStyle(.orange)
 
-                    HStack(spacing: 12) {
+                    HStack(spacing: 6) {
                         LiquidFireCard {
                             Text("Widget 1")
                         }
@@ -24,7 +24,7 @@ struct LiquidFirePreview: View {
                     LiquidFireCard(cornerRadius: 22) {
                         VStack(spacing: 6) {
                             Text("Liquid Fire")
-                                .font(.system(size: 32, weight: .bold))
+                                .font(.system(size: 34, weight: .bold))
 
                             LiquidFireTexture()
                                 .frame(height: 24)
@@ -33,7 +33,7 @@ struct LiquidFirePreview: View {
 
                     LiquidFireCard(cornerRadius: 20) {
                         LiquidFireTexture()
-                            .frame(height: 140)
+                            .frame(height: 120)
                     }
 
                     ForEach(1...4, id: \.self) { item in
@@ -47,7 +47,7 @@ struct LiquidFirePreview: View {
                     }
 
                 }
-                .padding(12)
+                .padding(6)
             }
         }
         .preferredColorScheme(.dark)

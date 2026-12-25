@@ -20,14 +20,14 @@ struct LiquidFireCard<Content: View>: View {
     }
 
     var body: some View {
-        let radius = min(cornerRadius, 14)
+        let radius = min(cornerRadius, 8)
         let shape = RoundedRectangle(
             cornerRadius: radius,
             style: .continuous
         )
 
         content
-            .padding(12)
+            .padding(10)
             .frame(maxWidth: .infinity)
             .foregroundStyle(.white)
             .background {
@@ -43,7 +43,7 @@ struct LiquidFireCard<Content: View>: View {
                     Canvas { context, size in
                         let t = (reduceMotion || !animationEnabled || speed == 0) ? 0 :
                             timeline.date.timeIntervalSinceReferenceDate
-                                .truncatingRemainder(dividingBy: 120) * (speed * 2.5)
+                                 * (speed * 2.5)
 
                         let rect = CGRect(
                             origin: .zero,
@@ -63,23 +63,21 @@ struct LiquidFireCard<Content: View>: View {
                             lineWidth: 4
                         )
 
-                        let colors: [Color] = [
-                            Color(red: 0.55, green: 0.025, blue: 0),
-                            Color(red: 0.95, green: 0.10, blue: 0),
-                            Color(red: 1.0, green: 0.32, blue: 0.015),
-                            Color(red: 1.0, green: 0.65, blue: 0.12)
-                        ]
 
-                        for i in 0..<120 {
-                            let a = CGFloat(i) / 120
-                            let b = CGFloat(i + 1) / 120
+                        for i in 0..<240 {
+                            let a = CGFloat(i) / 240
+                            let b = min(1.0, CGFloat(i + 2) / 240)
 
                             let wave =
-                                sin(Double(i) * 0.31 + t * 1.4) +
-                                0.5 * sin(Double(i) * 0.87 - t * 0.9)
+                                sin(Double(i) * 0.155 + t * 1.4) +
+                                0.5 * sin(Double(i) * 0.435 - t * 0.9)
 
                             let heat = (wave + 1.5) / 3.0
-                            let index = min(3, max(0, Int(heat * 4)))
+                            let moltenColor = Color(
+                                red: 0.35 + 0.65 * heat,
+                                green: 0.015 + 0.42 * pow(heat, 3.0),
+                                blue: 0.005 + 0.06 * pow(heat, 5.0)
+                            )
 
                             let segment = path.trimmedPath(
                                 from: a,
@@ -87,12 +85,12 @@ struct LiquidFireCard<Content: View>: View {
                             )
 
                             let width = CGFloat(
-                                1.2 + heat * 2.8
+                                2.0 + heat * 1.8
                             )
 
                             context.stroke(
                                 segment,
-                                with: .color(colors[index].opacity(intensity)),
+                                with: .color(moltenColor.opacity(intensity)),
                                 style: StrokeStyle(
                                     lineWidth: width,
                                     lineCap: .round
@@ -106,7 +104,7 @@ struct LiquidFireCard<Content: View>: View {
                                 glow.stroke(
                                     segment,
                                     with: .color(
-                                        colors[index].opacity(0.35 * intensity)
+                                        moltenColor.opacity(0.35 * intensity)
                                     ),
                                     lineWidth: width + 2
                                 )

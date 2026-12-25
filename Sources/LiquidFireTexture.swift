@@ -17,7 +17,7 @@ struct LiquidFireTexture: View {
         ) { frame in
             let t = (reduceMotion || !animationEnabled || speed == 0) ? 0 :
                 frame.date.timeIntervalSinceReferenceDate
-                    .truncatingRemainder(dividingBy: 120) * (speed * 2.5)
+                     * (speed * 2.5)
 
             Canvas { context, size in
                 let w = Double(size.width)
@@ -25,7 +25,7 @@ struct LiquidFireTexture: View {
 
                 for layer in 0..<7 {
                     var path = Path()
-                    let phase = Double(layer) * 0.83
+                    let phase = Double(layer) * 0.67
 
                     for x in stride(
                         from: 0.0,
@@ -35,10 +35,11 @@ struct LiquidFireTexture: View {
                         let wave =
                             sin(x * 0.026 + t * 0.65 + phase)
                             + 0.45 * sin(x * 0.073 - t * 0.4)
-                            + 0.22 * sin(x * 0.17 + phase)
+                            + 0.30 * sin(x * 0.13 + phase + t * 0.21)
+                            + 0.16 * sin(x * 0.29 - t * 0.32 + phase)
 
                         let y = h * 0.5
-                            + wave * h * 0.13
+                            + wave * h * 0.18
                             + Double(layer - 3) * h * 0.045
 
                         let point = CGPoint(x: x, y: y)
@@ -56,8 +57,8 @@ struct LiquidFireTexture: View {
                         Color(red: 0.65, green: 0.035, blue: 0),
                         Color(red: 0.90, green: 0.08, blue: 0),
                         Color(red: 1.0, green: 0.24, blue: 0.01),
-                        Color(red: 1.0, green: 0.48, blue: 0.03),
-                        Color(red: 1.0, green: 0.72, blue: 0.15)
+                        Color(red: 1.0, green: 0.30, blue: 0.02),
+                        Color(red: 1.0, green: 0.48, blue: 0.04)
                     ]
 
                     let thickness = max(

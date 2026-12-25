@@ -51,9 +51,15 @@ jobs:
           xcrun simctl io "$DEVICE" screenshot screenshots/preview-2.png
           sleep 2
           xcrun simctl io "$DEVICE" screenshot screenshots/preview-3.png
+          xcrun simctl terminate "$DEVICE" com.demo.liquidfirev6
+          xcrun simctl launch "$DEVICE" com.demo.liquidfirev6 -previewSettings
+          sleep 5
+          xcrun simctl io "$DEVICE" screenshot screenshots/settings-1.png
+          sleep 2
+          xcrun simctl io "$DEVICE" screenshot screenshots/settings-2.png
 
       - name: Upload screenshots
         uses: actions/upload-artifact@v4
         with:
-          name: LiquidFireV6-Screenshots
+          name: LiquidFireV7-Screenshots
           path: screenshots/

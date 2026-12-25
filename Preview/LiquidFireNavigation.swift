@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct LiquidFireNavigation: View {
-    @State private var selectedTab = 0
+    @State private var selectedTab = ProcessInfo.processInfo.arguments.contains("-previewSettings") ? 4 : 0
 
     private let icons = [
         "house.fill",
@@ -36,16 +36,16 @@ struct LiquidFireNavigation: View {
             .frame(maxWidth: .infinity,
                    maxHeight: .infinity)
 
-            LiquidFireCard(cornerRadius: 12) {
+            LiquidFireCard(cornerRadius: 8) {
                 HStack(spacing: 0) {
                     ForEach(0..<5, id: \.self) { index in
                         Button {
                             selectedTab = index
                         } label: {
-                            VStack(spacing: 5) {
+                            VStack(spacing: 2) {
                                 Image(systemName: icons[index])
                                     .font(.system(
-                                        size: index == 2 ? 26 : 19
+                                        size: index == 2 ? 24 : 19
                                     ))
 
                                 Text(titles[index])
@@ -61,8 +61,8 @@ struct LiquidFireNavigation: View {
                     }
                 }
             }
-            .padding(.horizontal, 12)
-            .padding(.bottom, 5)
+            .padding(.horizontal, 6)
+            .padding(.bottom, 2)
         }
         .background(Color.black)
         .preferredColorScheme(.dark)
